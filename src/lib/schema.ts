@@ -14,11 +14,16 @@ const WEBSITE_ID = `${SITE.url}/#website`;
 
 export function organizationSchema() {
   const org: Record<string, unknown> = {
-    '@type': 'Organization',
+    // ProfessionalService (service business) alongside Organization so @id
+    // references from WebSite/Service/Article nodes keep resolving. No
+    // address/geo on purpose — remote service-area business, no fabrication.
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: SITE.name,
     url: `${SITE.url}/`,
     description: SITE.description,
+    logo: `${SITE.url}/images/og-default.svg`,
+    image: `${SITE.url}/images/og-default.svg`,
     areaServed: {
       '@type': 'State',
       name: 'Texas',
@@ -34,6 +39,8 @@ export function organizationSchema() {
   };
   // ContactPoint only when a real phone/email exists (no fabricated numbers).
   if (!CONTACT.isPlaceholder && CONTACT.phone) {
+    org.telephone = CONTACT.phone;
+    if (CONTACT.email) org.email = CONTACT.email;
     org.contactPoint = {
       '@type': 'ContactPoint',
       telephone: CONTACT.phone,
