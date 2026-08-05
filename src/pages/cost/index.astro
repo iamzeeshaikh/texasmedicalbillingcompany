@@ -6,6 +6,7 @@ import { costPages } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
 import { CTAS } from '../../config/site';
+import { fallbackImage } from '../../lib/images';
 
 const schema = [
   breadcrumbSchema([{ name: 'Home', url: canonicalUrl('/') }, { name: 'Cost Resources' }]),
@@ -24,6 +25,7 @@ const schema = [
     h1="Medical Billing Cost and Pricing Resources"
     lead="Pricing in this industry hides behind 'call us' buttons. These resources explain how billing services are actually priced — models, observed ranges, and the factors that move your number."
     breadcrumbs={[{ name: 'Cost Resources' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

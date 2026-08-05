@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import LeadForm from '../components/forms/LeadForm.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const deliverables = [
   'Baseline KPIs computed from your data: denial rate by category, days in AR, over-90 share, clean claim rate, net collection rate',
@@ -31,6 +32,7 @@ const steps = [
     h1="Find Out Where Your Billing Actually Stands"
     lead="A measured baseline of your revenue cycle — computed from your own data, explained in plain language, and yours to keep whether or not you ever hire us."
     breadcrumbs={[{ name: 'Free Billing Assessment' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

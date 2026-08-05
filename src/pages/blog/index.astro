@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
@@ -38,6 +39,7 @@ const schema = [
     h1="Blog and Insights"
     lead="Practical writing on the problems Texas practices actually face — no filler posts, no keyword mush, and an RSS feed for readers who prefer it."
     breadcrumbs={[{ name: 'Blog' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

@@ -1,0 +1,86 @@
+---
+/**
+ * Content photograph with responsive renditions and explicit dimensions.
+ *
+ * Sources are square (1080×1080); the displayed crop is set by `ratio` so the
+ * same file works as a wide hero panel, a card thumbnail, or an inline figure.
+ * `sizes` must reflect the real rendered width or the browser over-downloads —
+ * each call site passes its own.
+ */
+import { Image } from 'astro:assets';
+import type { PageImage } from '../lib/images';
+
+interface Props {
+  image: PageImage;
+  /** Displayed aspect ratio. Square sources are cropped to fit. */
+  ratio?: '16/9' | '4/3' | '3/2' | '1/1';
+  /** Above-the-fold images load eagerly with high priority; everything else lazy. */
+  priority?: boolean;
+  sizes?: string;
+  widths?: number[];
+  class?: string;
+  /** Visible caption. Purely decorative images should leave this off. */
+  caption?: string;
+  rounded?: boolean;
+}
+
+const {
+  image,
+  ratio = '4/3',
+  priority = false,
+  sizes = '(min-width: 1024px) 40vw, 100vw',
+  widths = [400, 640, 900],
+  class: className = '',
+  caption,
+  rounded = true,
+} = Astro.props;
+
+const ratioClass = {
+  '16/9': 'aspect-video',
+  '4/3': 'aspect-[4/3]',
+  '3/2': 'aspect-[3/2]',
+  '1/1': 'aspect-square',
+}[ratio];
+
+const shell = [
+  'relative overflow-hidden bg-navy-50',
+  rounded ? 'rounded-(--radius-card)' : '',
+  ratioClass,
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  caption ? (
+    <figure class="m-0">
+      <div class={shell}>
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={widths}
+          sizes={sizes}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          fetchpriority={priority ? 'high' : 'auto'}
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+      <figcaption class="mt-2 text-xs text-slate-500">{caption}</figcaption>
+    </figure>
+  ) : (
+    <div class={shell}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={widths}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    </div>
+  )
+}

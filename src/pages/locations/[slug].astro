@@ -8,6 +8,7 @@ import ProcessSteps from '../../components/ProcessSteps.astro';
 import { locations, specialties } from '../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 export function getStaticPaths() {
   return locations.map((location) => ({ params: { slug: location.slug }, props: { location } }));
@@ -75,6 +76,7 @@ const schema = [
     lead={location.summary}
     breadcrumbs={[{ name: 'Locations', href: '/locations/' }, { name: location.cityName }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

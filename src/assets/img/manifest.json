@@ -1,0 +1,121 @@
+{
+  "generated": "2026-08-03T10:08:13.451Z",
+  "services": {
+    "claims-submission": [
+      "claims-submission-1.webp",
+      "claims-submission-2.webp"
+    ],
+    "medical-billing": [
+      "medical-billing-1.webp",
+      "medical-billing-2.webp"
+    ],
+    "medical-coding": [
+      "medical-coding-1.webp",
+      "medical-coding-2.webp"
+    ],
+    "payment-posting": [
+      "payment-posting-1.webp",
+      "payment-posting-2.webp"
+    ],
+    "revenue-cycle-management": [
+      "revenue-cycle-management-1.webp",
+      "revenue-cycle-management-2.webp"
+    ],
+    "billing-audit": [
+      "billing-audit-1.webp",
+      "billing-audit-2.webp"
+    ],
+    "insurance-eligibility-verification": [
+      "insurance-eligibility-verification-1.webp",
+      "insurance-eligibility-verification-2.webp"
+    ],
+    "prior-authorization-support": [
+      "prior-authorization-support-1.webp",
+      "prior-authorization-support-2.webp"
+    ],
+    "credentialing": [
+      "credentialing-1.webp",
+      "credentialing-2.webp"
+    ],
+    "small-practice-medical-billing": [
+      "small-practice-medical-billing-1.webp",
+      "small-practice-medical-billing-2.webp"
+    ],
+    "accounts-receivable-follow-up": [
+      "accounts-receivable-follow-up-1.webp",
+      "accounts-receivable-follow-up-2.webp"
+    ],
+    "claims-appeals": [
+      "claims-appeals-1.webp",
+      "claims-appeals-2.webp"
+    ],
+    "denial-management": [
+      "denial-management-1.webp",
+      "denial-management-2.webp"
+    ],
+    "old-ar-recovery": [
+      "old-ar-recovery-1.webp",
+      "old-ar-recovery-2.webp"
+    ],
+    "underpayment-identification": [
+      "underpayment-identification-1.webp",
+      "underpayment-identification-2.webp"
+    ]
+  },
+  "specialties": {
+    "behavioral-health-billing": [
+      "behavioral-health-billing-1.webp",
+      "behavioral-health-billing-2.webp"
+    ],
+    "chiropractic-billing": [
+      "chiropractic-billing-1.webp",
+      "chiropractic-billing-2.webp"
+    ],
+    "mental-health-billing": [
+      "mental-health-billing-1.webp",
+      "mental-health-billing-2.webp"
+    ],
+    "physical-therapy-billing": [
+      "physical-therapy-billing-1.webp",
+      "physical-therapy-billing-2.webp"
+    ],
+    "psychiatry-medical-billing": [
+      "psychiatry-medical-billing-1.webp",
+      "psychiatry-medical-billing-2.webp"
+    ],
+    "family-medicine-medical-billing": [
+      "family-medicine-medical-billing-2.webp"
+    ],
+    "internal-medicine-medical-billing": [
+      "internal-medicine-medical-billing-2.webp"
+    ],
+    "orthopedic-medical-billing": [
+      "orthopedic-medical-billing-1.webp",
+      "orthopedic-medical-billing-2.webp"
+    ],
+    "pediatric-medical-billing": [
+      "pediatric-medical-billing-1.webp",
+      "pediatric-medical-billing-2.webp"
+    ],
+    "ambulatory-surgery-center-billing": [
+      "ambulatory-surgery-center-billing-1.webp",
+      "ambulatory-surgery-center-billing-2.webp"
+    ],
+    "general-surgery-medical-billing": [
+      "general-surgery-medical-billing-1.webp",
+      "general-surgery-medical-billing-2.webp"
+    ],
+    "pain-management-billing": [
+      "pain-management-billing-1.webp",
+      "pain-management-billing-2.webp"
+    ],
+    "telemedicine-billing": [
+      "telemedicine-billing-1.webp",
+      "telemedicine-billing-2.webp"
+    ],
+    "urgent-care-billing": [
+      "urgent-care-billing-1.webp",
+      "urgent-care-billing-2.webp"
+    ]
+  }
+}

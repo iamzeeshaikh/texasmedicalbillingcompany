@@ -5,6 +5,7 @@ import CtaSection from '../../components/CtaSection.astro';
 import { solutions } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 const schema = [
   breadcrumbSchema([{ name: 'Home', url: canonicalUrl('/') }, { name: 'Solutions' }]),
@@ -24,6 +25,7 @@ const schema = [
     lead="Every revenue cycle problem has symptoms, causes, and a fix sequence. These pages diagnose the ones we see most — honestly, including the parts you can fix without us."
     breadcrumbs={[{ name: 'Solutions' }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

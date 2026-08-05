@@ -13,6 +13,7 @@
     "check:types": "astro check",
     "check:data": "tsx scripts/validate-data.ts",
     "check:content": "node scripts/content-quality.mjs",
+    "images": "node scripts/process-images.mjs",
     "check": "npm run check:data && npm run build && npm run check:content",
     "inventory": "node scripts/generate-inventory.mjs"
   },

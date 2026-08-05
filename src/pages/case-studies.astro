@@ -9,6 +9,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 ---
 
 <BaseLayout
@@ -22,6 +23,7 @@ import { canonicalUrl } from '../lib/url';
     h1="Case Studies: Coming With Client Approval"
     lead="This page will hold real client stories — with real numbers, methodology shown, and written client consent. Until those exist, it holds this promise instead."
     breadcrumbs={[{ name: 'Case Studies' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

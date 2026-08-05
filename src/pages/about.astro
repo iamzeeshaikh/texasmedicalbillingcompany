@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const values = [
   {
@@ -44,6 +45,7 @@ const values = [
     h1="A Billing Company Built to Be Verifiable"
     lead="Texas Medical Billing Company provides medical billing and revenue cycle support for physicians and healthcare organizations across Texas — built on a simple premise: billing partners should be judged on evidence."
     breadcrumbs={[{ name: 'About' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

@@ -9,6 +9,7 @@ import { costPages, services } from '../../data';
 import { breadcrumbSchema, faqSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
 import { CTAS } from '../../config/site';
+import { fallbackImage } from '../../lib/images';
 
 export function getStaticPaths() {
   return costPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -51,6 +52,7 @@ const schema = [
     h1={page.h1}
     lead={page.summary}
     breadcrumbs={[{ name: 'Cost Resources', href: '/cost/' }, { name: page.title }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

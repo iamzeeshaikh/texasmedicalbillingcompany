@@ -2,12 +2,25 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaSection from '../../components/CtaSection.astro';
+import FeatureImage from '../../components/FeatureImage.astro';
 import { specialties } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { galleryImages, fallbackImage, imagesFor } from '../../lib/images';
 
 const sorted = [...specialties].sort((a, b) => a.specialtyName.localeCompare(b.specialtyName));
 const featured = specialties.filter((s) => s.featured);
+
+/** Specialties with their own photography, shown as a visual grid below the fold. */
+const withPhotos = sorted.filter((s) => !featured.includes(s) && imagesFor('specialties', s.slug).length > 0);
+const featuredCovers = galleryImages(
+  'specialties',
+  featured.map((s) => s.slug),
+);
+const photoCovers = galleryImages(
+  'specialties',
+  withPhotos.map((s) => s.slug),
+);
 
 const schema = [
   breadcrumbSchema([{ name: 'Home', url: canonicalUrl('/') }, { name: 'Specialties' }]),
@@ -27,6 +40,7 @@ const schema = [
     lead="Payer rules, denial patterns, and documentation risks differ radically by specialty — so our billing workflows do too. Find yours below."
     breadcrumbs={[{ name: 'Specialties' }]}
     showCtas
+    image={fallbackImage('specialties-hub')}
   />
 
   {featured.length > 0 && (
@@ -34,14 +48,23 @@ const schema = [
       <div class="container-site">
         <h2 class="h2">High-Volume Specialties</h2>
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((s) => (
-            <a href={`/specialties/${s.slug}/`} class="card-link">
-              <span class="badge-teal mb-3">Featured</span>
-              <p class="font-semibold text-navy-900">{s.specialtyName} Billing</p>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                {s.summary.length > 130 ? s.summary.slice(0, 130) + '…' : s.summary}
-              </p>
-              <p class="mt-3 text-sm font-semibold text-teal-700">View specialty →</p>
+          {featured.map((s, index) => (
+            <a href={`/specialties/${s.slug}/`} class="card-media">
+              <FeatureImage
+                image={featuredCovers[index]}
+                ratio="16/9"
+                rounded={false}
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
+                widths={[360, 560, 720]}
+              />
+              <div class="p-6">
+                <span class="badge-teal mb-3">Featured</span>
+                <p class="font-semibold text-navy-900">{s.specialtyName} Billing</p>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  {s.summary.length > 130 ? s.summary.slice(0, 130) + '…' : s.summary}
+                </p>
+                <p class="mt-3 text-sm font-semibold text-teal-700">View specialty →</p>
+              </div>
             </a>
           ))}
         </div>
@@ -49,7 +72,39 @@ const schema = [
     </section>
   )}
 
-  <section class="section section-alt">
+  {withPhotos.length > 0 && (
+    <section class="section section-alt">
+      <div class="container-site">
+        <h2 class="h2">Specialties We Bill Most Often</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">
+          The disciplines below carry the payer rules our team works daily — authorisation
+          gauntlets, global periods, concurrent reviews, and time-based coding.
+        </p>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {withPhotos.map((s, index) => (
+            <a href={`/specialties/${s.slug}/`} class="card-media">
+              <FeatureImage
+                image={photoCovers[index]}
+                ratio="16/9"
+                rounded={false}
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
+                widths={[360, 560, 720]}
+              />
+              <div class="p-6">
+                <p class="font-semibold text-navy-900">{s.specialtyName} Billing</p>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  {s.summary.length > 130 ? s.summary.slice(0, 130) + '…' : s.summary}
+                </p>
+                <p class="mt-3 text-sm font-semibold text-teal-700">View specialty →</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
     <div class="container-site">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 class="h2">All Specialties (A–Z)</h2>

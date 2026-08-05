@@ -5,6 +5,7 @@ import LeadForm from '../components/forms/LeadForm.astro';
 import ReviewFlag from '../components/ReviewFlag.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const pricingDrivers = [
   { factor: 'Specialty', why: 'Claim complexity varies enormously — session-based therapy billing and authorization-heavy interventional billing are different workloads per dollar collected.' },
@@ -34,6 +35,7 @@ const pricingDrivers = [
     h1="Pricing Built From Your Numbers"
     lead="No teaser rates, no 'starting at' asterisks. Here is how our pricing actually works — and how to get your real number."
     breadcrumbs={[{ name: 'Pricing' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const differences = [
   {
@@ -54,6 +55,7 @@ const questions = [
     lead="Not because of invented statistics — we don’t publish any — but because of how the operation is built: verifiable, specialty-aware, and honest about trade-offs."
     breadcrumbs={[{ name: 'Why Choose Us' }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

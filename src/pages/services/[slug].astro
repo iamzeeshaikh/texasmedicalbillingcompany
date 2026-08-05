@@ -6,9 +6,11 @@ import CtaSection from '../../components/CtaSection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import ReviewFlag from '../../components/ReviewFlag.astro';
+import FeatureImage from '../../components/FeatureImage.astro';
 import { services, specialties, solutions } from '../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { heroImage, imageFor } from '../../lib/images';
 import { CTAS } from '../../config/site';
 
 export function getStaticPaths() {
@@ -17,6 +19,10 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const path = `/services/${service.slug}/`;
+
+const hero = heroImage('services', service.slug);
+/** Second photo, shown mid-article. Only services with their own set have one. */
+const inlineImage = imageFor('services', service.slug, 1);
 
 const relatedServiceLinks = service.relatedServices
   .map((slug) => services.find((s) => s.slug === slug))
@@ -59,6 +65,7 @@ const schema = [
     lead={service.summary}
     breadcrumbs={[{ name: 'Services', href: '/services/' }, { name: service.title }]}
     showCtas
+    image={hero}
   />
 
   <section class="section">
@@ -75,6 +82,18 @@ const schema = [
         <ul>
           {service.included.map((item) => <li>{item}</li>)}
         </ul>
+
+        {
+          inlineImage && (
+            <FeatureImage
+              image={inlineImage}
+              ratio="3/2"
+              sizes="(min-width: 1024px) 42rem, 100vw"
+              widths={[480, 720, 1000]}
+              class="my-8"
+            />
+          )
+        }
 
         <h2>Who This Service Is For</h2>
         <ul>

@@ -5,6 +5,7 @@ import CtaSection from '../components/CtaSection.astro';
 import ReviewFlag from '../components/ReviewFlag.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const safeguards = [
   {
@@ -82,6 +83,7 @@ const safeguards = [
     h1="How We Protect Patient Information"
     lead="Remote billing deserves specific security answers, not badge graphics. This page documents our safeguards framework — and invites your compliance reviewer's scrutiny."
     breadcrumbs={[{ name: 'HIPAA & Security' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="border-b border-slate-100 bg-sand-50 py-4">

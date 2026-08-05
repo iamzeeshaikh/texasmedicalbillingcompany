@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import LeadForm from '../components/forms/LeadForm.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 ---
 
 <BaseLayout
@@ -17,6 +18,7 @@ import { canonicalUrl } from '../lib/url';
     h1="Work With Us"
     lead="We hire people who take pride in unglamorous excellence — clean claims, worked queues, honest reporting. If that sounds like craft rather than drudgery, we'd like to meet you."
     breadcrumbs={[{ name: 'Careers' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

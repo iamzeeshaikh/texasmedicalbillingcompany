@@ -14,6 +14,7 @@ import RelatedLinks from '../../../components/RelatedLinks.astro';
 import { combos, specialties, locations } from '../../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../../lib/schema';
 import { canonicalUrl } from '../../../lib/url';
+import { heroImage } from '../../../lib/images';
 
 export function getStaticPaths() {
   return combos.map((combo) => {
@@ -57,6 +58,7 @@ const schema = [
       { name: location.cityName },
     ]}
     showCtas
+    image={heroImage('specialties', specialty.slug)}
   />
 
   <section class="section">

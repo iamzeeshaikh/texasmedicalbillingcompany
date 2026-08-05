@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 const guides = (await getCollection('guides')).sort((a, b) =>
   a.data.title.localeCompare(b.data.title),
@@ -35,6 +36,7 @@ const schema = [
     h1="The Medical Billing Knowledge Center"
     lead="Cornerstone guides to how practice revenue actually works — written for physicians and administrators, sourced to official references, and free because informed practices make better clients."
     breadcrumbs={[{ name: 'Guides' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   {

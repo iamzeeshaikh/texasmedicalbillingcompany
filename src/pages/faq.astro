@@ -5,6 +5,7 @@ import CtaSection from '../components/CtaSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const groups = [
   {
@@ -116,6 +117,7 @@ const allFaqs = groups.flatMap((g) => g.faqs);
     h1="Frequently Asked Questions"
     lead="Direct answers to the questions practices actually ask — about money, operations, security, and what happens when things go wrong."
     breadcrumbs={[{ name: 'FAQ' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   {groups.map((group) => <FaqSection faqs={group.faqs} heading={group.heading} headingLevel="h2" />)}

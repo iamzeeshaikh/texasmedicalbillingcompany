@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const phases = [
   {
@@ -75,6 +76,7 @@ const phases = [
     lead="Billing transitions fail from improvisation, not difficulty. Ours runs on a documented sequence with dates, owners, and verification at every step."
     breadcrumbs={[{ name: 'Our Process' }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

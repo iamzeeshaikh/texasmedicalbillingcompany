@@ -1,6 +1,8 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
+import FeatureImage from './FeatureImage.astro';
 import { CTAS } from '../config/site';
+import type { PageImage } from '../lib/images';
 
 interface Props {
   eyebrow?: string;
@@ -9,41 +11,76 @@ interface Props {
   breadcrumbs?: { name: string; href?: string }[];
   showCtas?: boolean;
   variant?: 'light' | 'navy';
+  /** Optional hero photo — switches the hero to a two-column layout on desktop. */
+  image?: PageImage;
 }
-const { eyebrow, h1, lead, breadcrumbs, showCtas = false, variant = 'light' } = Astro.props;
+const {
+  eyebrow,
+  h1,
+  lead,
+  breadcrumbs,
+  showCtas = false,
+  variant = 'light',
+  image,
+} = Astro.props;
 const isNavy = variant === 'navy';
 ---
 
 <section class={isNavy ? 'section-navy' : 'bg-gradient-to-b from-navy-50/60 to-white'}>
   <div class="container-site py-12 md:py-16">
     {breadcrumbs && <div class="mb-6"><Breadcrumbs items={breadcrumbs} onDark={isNavy} /></div>}
-    {eyebrow && <p class={`eyebrow mb-3 ${isNavy ? 'text-teal-300' : ''}`}>{eyebrow}</p>}
-    <h1 class={`h1 max-w-4xl ${isNavy ? 'text-white' : ''}`}>{h1}</h1>
-    {
-      lead && (
-        <p class={`lead mt-5 max-w-3xl ${isNavy ? 'text-navy-200' : ''}`}>{lead}</p>
-      )
-    }
-    {
-      showCtas && (
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            href={CTAS.primary.href}
-            class="btn-accent"
-            data-analytics="cta_click"
-            data-cta="hero_primary"
-          >
-            {CTAS.primary.label}
-          </a>
-          <a
-            href={CTAS.secondary.href}
-            class={isNavy ? 'btn-ghost-light' : 'btn-secondary'}
-          >
-            {CTAS.secondary.label}
-          </a>
-        </div>
-      )
-    }
+
+    <div
+      class={image
+        ? 'grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12'
+        : ''}
+    >
+      <div>
+        {eyebrow && <p class={`eyebrow mb-3 ${isNavy ? 'text-teal-300' : ''}`}>{eyebrow}</p>}
+        <h1 class={`h1 ${image ? '' : 'max-w-4xl'} ${isNavy ? 'text-white' : ''}`}>{h1}</h1>
+        {
+          lead && (
+            <p class={`lead mt-5 ${image ? '' : 'max-w-3xl'} ${isNavy ? 'text-navy-200' : ''}`}>
+              {lead}
+            </p>
+          )
+        }
+        {
+          showCtas && (
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href={CTAS.primary.href}
+                class="btn-accent"
+                data-analytics="cta_click"
+                data-cta="hero_primary"
+              >
+                {CTAS.primary.label}
+              </a>
+              <a
+                href={CTAS.secondary.href}
+                class={isNavy ? 'btn-ghost-light' : 'btn-secondary'}
+              >
+                {CTAS.secondary.label}
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        image && (
+          <FeatureImage
+            image={image}
+            ratio="4/3"
+            priority
+            sizes="(min-width: 1024px) 26rem, (min-width: 640px) 90vw, 100vw"
+            widths={[400, 640, 832]}
+            class="shadow-(--shadow-card)"
+          />
+        )
+      }
+    </div>
+
     <slot />
   </div>
 </section>

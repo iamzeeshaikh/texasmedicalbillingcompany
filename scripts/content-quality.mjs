@@ -17,13 +17,17 @@
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // With a server adapter configured, Astro emits the static pages to
 // dist/client and the SSR bundle to dist/server. Without one, they sit
 // directly in dist. Resolve whichever layout this build produced, so the
 // checks keep pointing at real page HTML instead of silently walking the
 // wrong tree (which reports every internal link as broken).
-const DIST_ROOT = new URL('../dist', import.meta.url).pathname;
+// fileURLToPath, not URL.pathname — pathname keeps percent-encoding, so any
+// space in the checkout path (e.g. /Volumes/MY PASSPORT/…) yields a directory
+// that never exists and the check bails with a misleading "dist/ not found".
+const DIST_ROOT = fileURLToPath(new URL('../dist', import.meta.url));
 const DIST = existsSync(join(DIST_ROOT, 'client')) ? join(DIST_ROOT, 'client') : DIST_ROOT;
 const SITE = 'https://texasmedicalbillingcompany.com';
 
@@ -32,10 +36,17 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 
-/** Recursively collect built HTML files. */
+/**
+ * Recursively collect built HTML files.
+ *
+ * Skips macOS AppleDouble sidecars: on the exFAT drive this project lives on,
+ * every `index.html` gets a binary `._index.html` twin. Walking those reports
+ * a missing title/canonical/h1 for a file no server ever serves.
+ */
 function htmlFiles(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
+    if (entry.startsWith('._') || entry === '.DS_Store') continue;
     const p = join(dir, entry);
     if (statSync(p).isDirectory()) out.push(...htmlFiles(p));
     else if (entry.endsWith('.html')) out.push(p);

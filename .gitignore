@@ -21,6 +21,12 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+# AppleDouble sidecars the exFAT drive creates next to every file
+._*
+
+# Unoptimised photo originals (~1 MB PNGs). `npm run images` converts these
+# into src/assets/img/, which IS committed — the build never reads Images/.
+Images/
 
 # jetbrains setting folder
 .idea/

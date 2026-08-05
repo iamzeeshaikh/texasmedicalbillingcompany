@@ -5,6 +5,7 @@ import CtaSection from '../../components/CtaSection.astro';
 import { locations } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 const regions = [...new Set(locations.map((l) => l.region))].sort();
 const byRegion = regions.map((region) => ({
@@ -34,6 +35,7 @@ const schema = [
     lead="We serve practices statewide through secure remote billing workflows — every market below gets the same daily production discipline, with local payer-mix fluency built in. No fake local offices; just real coverage."
     breadcrumbs={[{ name: 'Locations' }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

@@ -4,9 +4,11 @@ import PageHero from '../../../components/PageHero.astro';
 import FaqSection from '../../../components/FaqSection.astro';
 import CtaSection from '../../../components/CtaSection.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
+import FeatureImage from '../../../components/FeatureImage.astro';
 import { specialties, services, locations } from '../../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../../lib/schema';
 import { canonicalUrl } from '../../../lib/url';
+import { heroImage, imageFor } from '../../../lib/images';
 import { DISCLAIMER } from '../../../config/site';
 
 export function getStaticPaths() {
@@ -15,6 +17,10 @@ export function getStaticPaths() {
 
 const { specialty } = Astro.props;
 const path = `/specialties/${specialty.slug}/`;
+
+const hero = heroImage('specialties', specialty.slug);
+/** Second photo, shown mid-article. Only specialties with their own set have one. */
+const inlineImage = imageFor('specialties', specialty.slug, 1);
 
 const serviceLinks = specialty.relatedServices
   .map((slug) => services.find((s) => s.slug === slug))
@@ -59,6 +65,7 @@ const schema = [
     lead={specialty.summary}
     breadcrumbs={[{ name: 'Specialties', href: '/specialties/' }, { name: specialty.title }]}
     showCtas
+    image={hero}
   />
 
   <section class="section">
@@ -73,6 +80,18 @@ const schema = [
         <ul>
           {specialty.serviceCategories.map((item) => <li>{item}</li>)}
         </ul>
+
+        {
+          inlineImage && (
+            <FeatureImage
+              image={inlineImage}
+              ratio="3/2"
+              sizes="(min-width: 1024px) 42rem, 100vw"
+              widths={[480, 720, 1000]}
+              class="my-8"
+            />
+          )
+        }
 
         <h2>Common Denial Causes in {specialty.specialtyName}</h2>
         <ul>

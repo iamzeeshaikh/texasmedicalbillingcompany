@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
+import { fallbackImage } from '../lib/images';
 
 const hubs = [
   { title: 'Knowledge Center Guides', href: '/guides/', text: '27 cornerstone guides: billing fundamentals, the metrics that matter, claim forms, and denial playbooks — each with checklists and sources.' },
@@ -28,6 +29,7 @@ const hubs = [
     h1="The Resource Library"
     lead="Everything we publish exists so practices can understand their own revenue cycles — whether or not they ever hire us. Start anywhere; it's all free."
     breadcrumbs={[{ name: 'Resources' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

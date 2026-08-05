@@ -2,9 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaSection from '../../components/CtaSection.astro';
+import FeatureImage from '../../components/FeatureImage.astro';
 import { services } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { galleryImages, fallbackImage } from '../../lib/images';
 
 const categories = [
   { key: 'core', label: 'Core Billing Operations', blurb: 'The daily claim engine: charges, claims, posting, and patient billing.' },
@@ -13,6 +15,23 @@ const categories = [
   { key: 'analysis', label: 'Audits, Analytics & Integrity', blurb: 'Audits, assessments, underpayment detection, and the reporting layer.' },
   { key: 'practice-type', label: 'Practice-Type Solutions', blurb: 'Service models shaped to practice size, structure, and stage.' },
 ] as const;
+
+/**
+ * Covers are resolved once for the whole page, not per category — a per-grid
+ * call cannot see what the other grids already used, which put the same photo
+ * on Revenue Cycle Management and Benefits Verification two sections apart.
+ */
+const byCategory = categories.map((cat) => services.filter((s) => s.category === cat.key));
+const covers = galleryImages(
+  'services',
+  byCategory.flat().map((s) => s.slug),
+);
+const coversByCategory: typeof covers[] = [];
+let offset = 0;
+for (const items of byCategory) {
+  coversByCategory.push(covers.slice(offset, offset + items.length));
+  offset += items.length;
+}
 
 const schema = [
   breadcrumbSchema([{ name: 'Home', url: canonicalUrl('/') }, { name: 'Services' }]),
@@ -32,24 +51,37 @@ const schema = [
     lead="Every service below is a defined workflow with documented scope, measurable output, and honest reporting — combined into full engagements or delivered as focused support."
     breadcrumbs={[{ name: 'Services' }]}
     showCtas
+    image={fallbackImage('services-hub')}
   />
 
   {
     categories.map((cat, i) => {
-      const items = services.filter((s) => s.category === cat.key);
+      const items = byCategory[i];
+      const categoryCovers = coversByCategory[i];
       return (
         <section class={`section ${i % 2 === 1 ? 'section-alt' : ''}`}>
           <div class="container-site">
             <h2 class="h2">{cat.label}</h2>
             <p class="mt-2 max-w-2xl text-slate-600">{cat.blurb}</p>
             <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((service) => (
-                <a href={`/services/${service.slug}/`} class="card-link">
-                  <p class="font-semibold text-navy-900">{service.title}</p>
-                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.summary.length > 140 ? service.summary.slice(0, 140) + '…' : service.summary}
-                  </p>
-                  <p class="mt-3 text-sm font-semibold text-teal-700">View service →</p>
+              {items.map((service, index) => (
+                <a href={`/services/${service.slug}/`} class="card-media">
+                  <FeatureImage
+                    image={categoryCovers[index]}
+                    ratio="16/9"
+                    rounded={false}
+                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
+                    widths={[360, 560, 720]}
+                  />
+                  <div class="p-6">
+                    <p class="font-semibold text-navy-900">{service.title}</p>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                      {service.summary.length > 140
+                        ? service.summary.slice(0, 140) + '…'
+                        : service.summary}
+                    </p>
+                    <p class="mt-3 text-sm font-semibold text-teal-700">View service →</p>
+                  </div>
                 </a>
               ))}
             </div>

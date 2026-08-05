@@ -153,6 +153,10 @@
   .card-link {
     @apply block no-underline;
   }
+  /* Card whose photo runs edge to edge — padding moves to an inner wrapper. */
+  .card-media {
+    @apply block overflow-hidden rounded-(--radius-card) border border-slate-200 bg-white no-underline shadow-(--shadow-card) transition-shadow duration-150 hover:shadow-(--shadow-card-hover);
+  }
 
   /* Badges */
   .badge,

@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.astro';
 import CtaSection from '../../../components/CtaSection.astro';
 import { breadcrumbSchema, itemListSchema } from '../../../lib/schema';
 import { canonicalUrl } from '../../../lib/url';
+import { fallbackImage } from '../../../lib/images';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -67,6 +68,7 @@ const schema = [
     h1={`${info.label} Articles`}
     lead={info.description}
     breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: info.label }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

@@ -5,6 +5,7 @@ import CtaSection from '../../components/CtaSection.astro';
 import { comparisons } from '../../data';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
+import { fallbackImage } from '../../lib/images';
 
 const schema = [
   breadcrumbSchema([{ name: 'Home', url: canonicalUrl('/') }, { name: 'Comparisons' }]),
@@ -23,6 +24,7 @@ const schema = [
     h1="Billing Decisions, Compared Honestly"
     lead="Every comparison here names the cases where each option wins — including the options we don't sell. Decision frameworks, trade-off tables, and disclosed perspective."
     breadcrumbs={[{ name: 'Comparisons' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

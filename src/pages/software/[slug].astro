@@ -8,6 +8,7 @@ import { software, services, specialties } from '../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
 import { SOFTWARE_DISCLAIMER } from '../../config/site';
+import { fallbackImage } from '../../lib/images';
 
 export function getStaticPaths() {
   return software.map((platform) => ({ params: { slug: platform.slug }, props: { platform } }));
@@ -50,6 +51,7 @@ const schema = [
     lead={platform.summary}
     breadcrumbs={[{ name: 'Software', href: '/software/' }, { name: platform.title }]}
     showCtas
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="border-b border-slate-100 bg-sand-50 py-4">

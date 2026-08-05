@@ -5,6 +5,7 @@ import LeadForm from '../components/forms/LeadForm.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { canonicalUrl } from '../lib/url';
 import { CONTACT } from '../config/site';
+import { fallbackImage } from '../lib/images';
 ---
 
 <BaseLayout
@@ -18,6 +19,7 @@ import { CONTACT } from '../config/site';
     h1="Contact Texas Medical Billing Company"
     lead="Business inquiries answered within one business day. Straight questions welcome — including the hard ones."
     breadcrumbs={[{ name: 'Contact' }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">

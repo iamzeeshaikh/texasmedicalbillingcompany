@@ -8,6 +8,7 @@ import { services } from '../../data';
 import { breadcrumbSchema, articleSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
 import { DISCLAIMER } from '../../config/site';
+import { fallbackImage } from '../../lib/images';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -83,6 +84,7 @@ const schema = [
     h1={data.title}
     lead={data.summary}
     breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: data.title }]}
+    image={fallbackImage(Astro.url.pathname)}
   />
 
   <section class="section">
