@@ -14,10 +14,13 @@ const WEBSITE_ID = `${SITE.url}/#website`;
 
 export function organizationSchema() {
   const org: Record<string, unknown> = {
-    // ProfessionalService (service business) alongside Organization so @id
-    // references from WebSite/Service/Article nodes keep resolving. No
-    // address/geo on purpose — remote service-area business, no fabrication.
-    '@type': ['Organization', 'ProfessionalService'],
+    // Organization only. ProfessionalService is a LocalBusiness subtype, and
+    // Google requires a postal address on those — this is a remote service-area
+    // business with no public street address, and we will not fabricate one, so
+    // claiming the subtype just published an incomplete LocalBusiness. @id
+    // references from WebSite/Service/Article resolve on the node, not its type,
+    // so nothing downstream changes. areaServed still carries the Texas signal.
+    '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE.name,
     url: `${SITE.url}/`,
