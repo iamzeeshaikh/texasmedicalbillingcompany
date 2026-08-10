@@ -312,7 +312,7 @@ export const servicesCore: ServiceInput[] = [
     title: 'Provider Credentialing',
     seoTitle: 'Provider Credentialing Services in Texas | Payer Enrollment',
     metaDescription:
-      'Provider credentialing and payer enrollment support for Texas practices: applications, CAQH maintenance, revalidations, and status tracking to protect your start dates.',
+      'Provider credentialing and payer enrollment for Texas practices: applications, CAQH maintenance, revalidations and status tracking.',
     h1: 'Provider Credentialing Services',
     summary:
       'Structured credentialing and payer enrollment management — applications, CAQH upkeep, revalidations, and follow-up — so new providers can start seeing insured patients without avoidable delays.',
@@ -405,7 +405,7 @@ export const servicesCore: ServiceInput[] = [
     title: 'Insurance Eligibility Verification',
     seoTitle: 'Insurance Eligibility Verification Services | Texas Practices',
     metaDescription:
-      'Pre-visit insurance eligibility verification for Texas practices: coverage checks, plan details, and flag-outs before the patient arrives — fewer eligibility denials.',
+      'Pre-visit insurance eligibility verification for Texas practices: coverage checks, plan details and flag-outs before the patient arrives.',
     h1: 'Insurance Eligibility Verification Services',
     summary:
       'Scheduled pre-visit eligibility checks that confirm coverage is active and identify plan changes before the visit — cutting one of the most preventable denial categories.',
@@ -492,7 +492,7 @@ export const servicesCore: ServiceInput[] = [
     title: 'Benefits Verification',
     seoTitle: 'Insurance Benefits Verification Services for Texas Practices',
     metaDescription:
-      'Detailed benefits verification: deductibles, copays, visit limits, and service-specific coverage confirmed before treatment so patients and providers avoid surprises.',
+      'Benefits verification — deductibles, copays, visit limits and service-specific coverage confirmed before treatment, so there are no surprises.',
     h1: 'Insurance Benefits Verification Services',
     summary:
       'Service-level benefit checks — deductibles, coinsurance, visit limits, exclusions — completed before treatment starts, so financial conversations happen up front instead of in collections.',
@@ -1080,7 +1080,7 @@ export const servicesCore: ServiceInput[] = [
     title: 'Prior Authorization Support',
     seoTitle: 'Prior Authorization Support Services for Texas Practices',
     metaDescription:
-      'Prior authorization support: requirement checks, submission, clinical documentation coordination, and status tracking so scheduled care is not derailed by missing auths.',
+      'Prior authorization support: requirement checks, submission, clinical documentation coordination and status tracking for scheduled care.',
     h1: 'Prior Authorization Support Services',
     summary:
       'Authorization requirements checked before scheduling, requests submitted with complete clinicals, and statuses tracked to decision — so care and revenue stop hinging on a missed fax.',

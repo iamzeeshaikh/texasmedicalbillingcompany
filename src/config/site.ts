@@ -15,7 +15,7 @@ export const SITE = {
   url: 'https://texasmedicalbillingcompany.com',
   tagline: 'Medical Billing and Revenue Cycle Support for Texas Healthcare Practices',
   description:
-    'Texas Medical Billing Company provides medical billing, revenue cycle management, coding support, credentialing, and denial management services for physicians and healthcare practices across Texas.',
+    'Medical billing, revenue cycle management, coding support, credentialing and denial management for healthcare practices across Texas.',
   locale: 'en_US',
   language: 'en-US',
 } as const;
