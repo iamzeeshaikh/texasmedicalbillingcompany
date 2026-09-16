@@ -74,7 +74,7 @@ export const SOCIAL = {
  * See ENVIRONMENT-VARIABLES.md.
  */
 export const ANALYTICS = {
-  ga4Id: import.meta.env.PUBLIC_GA4_ID ?? '',
+  ga4Id: import.meta.env.PUBLIC_GA4_ID || 'G-3Y4E13HQVL',
   clarityId: import.meta.env.PUBLIC_CLARITY_ID ?? '',
   gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION ?? '',
 } as const;
