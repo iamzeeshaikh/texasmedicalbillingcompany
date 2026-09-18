@@ -75,7 +75,7 @@ export const SOCIAL = {
  */
 export const ANALYTICS = {
   ga4Id: import.meta.env.PUBLIC_GA4_ID || 'G-3Y4E13HQVL',
-  clarityId: import.meta.env.PUBLIC_CLARITY_ID ?? '',
+  clarityId: import.meta.env.PUBLIC_CLARITY_ID || 'yk7f9r27k0',
   gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION ?? '',
 } as const;
 
