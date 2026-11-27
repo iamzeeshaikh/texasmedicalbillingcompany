@@ -49,6 +49,13 @@ const blog = defineCollection({
     sources: z
       .array(z.object({ label: z.string(), url: z.string().url() }))
       .default([]),
+    /** Rendered as the visible FAQ block and the page's single FAQPage JSON-LD. */
+    faqs: z
+      .array(z.object({ question: z.string().min(10), answer: z.string().min(40) }))
+      .default([]),
+    /** Photo key from src/lib/images.ts ALT (e.g. "denial-management-1"). Used for
+     * the hero, og:image and BlogPosting image; omitted = stable generic pick. */
+    image: z.string().optional(),
     indexable: z.boolean().default(true),
   }),
 });

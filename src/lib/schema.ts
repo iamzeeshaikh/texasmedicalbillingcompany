@@ -139,6 +139,7 @@ export function articleSchema(opts: {
   dateModified?: string;
   authorName?: string;
   isBlogPosting?: boolean;
+  image?: string;
 }) {
   return {
     '@type': opts.isBlogPosting ? 'BlogPosting' : 'Article',
@@ -146,6 +147,7 @@ export function articleSchema(opts: {
     description: opts.description,
     url: opts.url,
     mainEntityOfPage: opts.url,
+    ...(opts.image ? { image: opts.image } : {}),
     datePublished: opts.datePublished,
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     // Person schema only for real named authors; otherwise the organization.

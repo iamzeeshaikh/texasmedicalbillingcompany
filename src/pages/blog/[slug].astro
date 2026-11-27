@@ -1,14 +1,16 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import { services } from '../../data';
-import { breadcrumbSchema, articleSchema } from '../../lib/schema';
+import { breadcrumbSchema, articleSchema, faqSchema } from '../../lib/schema';
 import { canonicalUrl } from '../../lib/url';
-import { DISCLAIMER } from '../../config/site';
-import { fallbackImage } from '../../lib/images';
+import { DISCLAIMER, SITE } from '../../config/site';
+import { fallbackImage, imageByKey } from '../../lib/images';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -52,6 +54,18 @@ const categoryLabels: Record<string, string> = {
   'texas-healthcare': 'Texas Healthcare',
 };
 
+// Post photo: the frontmatter `image` key when set, otherwise the same stable
+// generic pick the hero has always used. One JPEG rendition feeds og:image and
+// the BlogPosting image (social scrapers do not reliably read WebP or SVG).
+const heroImage = data.image ? imageByKey(data.image) : fallbackImage(Astro.url.pathname);
+const shareImage = await getImage({
+  src: heroImage.src,
+  width: 1080,
+  height: 566,
+  fit: 'cover',
+  format: 'jpg',
+});
+
 const schema = [
   breadcrumbSchema([
     { name: 'Home', url: canonicalUrl('/') },
@@ -65,7 +79,9 @@ const schema = [
     datePublished: data.publishedDate.toISOString(),
     dateModified: (data.updatedDate ?? data.publishedDate).toISOString(),
     isBlogPosting: true,
+    image: new URL(shareImage.src, SITE.url).href,
   }),
+  faqSchema(data.faqs),
 ];
 ---
 
@@ -75,6 +91,7 @@ const schema = [
   canonicalPath={path}
   noindex={!data.indexable}
   ogType="article"
+  ogImage={shareImage.src}
   schema={schema}
   datePublished={data.publishedDate.toISOString()}
   dateModified={(data.updatedDate ?? data.publishedDate).toISOString()}
@@ -84,7 +101,7 @@ const schema = [
     h1={data.title}
     lead={data.summary}
     breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: data.title }]}
-    image={fallbackImage(Astro.url.pathname)}
+    image={heroImage}
   />
 
   <section class="section">
@@ -145,6 +162,8 @@ const schema = [
       </div>
     </div>
   </section>
+
+  <FaqSection faqs={data.faqs} />
 
   <RelatedLinks heading="Keep Reading" links={[...relatedPosts, ...serviceLinks]} alt />
 

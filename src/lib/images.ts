@@ -228,6 +228,17 @@ export function imageFor(group: ImageGroup, slug: string, index = 0): PageImage 
   return imagesFor(group, slug)[index];
 }
 
+/** A photo by its source stem (e.g. "denial-management-1"). Throws on an unknown key. */
+export function imageByKey(key: string): PageImage {
+  const image = BY_KEY.get(key);
+  if (!image) {
+    throw new Error(
+      `[images] Unknown image key "${key}". Valid keys are the entries of ALT in src/lib/images.ts.`,
+    );
+  }
+  return image;
+}
+
 /** A generic billing photo, chosen deterministically from `key`. */
 export function fallbackImage(key: string): PageImage {
   return FALLBACKS[hashIndex(key, FALLBACKS.length)];
