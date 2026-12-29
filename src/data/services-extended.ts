@@ -92,10 +92,10 @@ export const servicesExtended: ServiceInput[] = [
   {
     slug: 'credit-balance-review',
     title: 'Credit Balance Review',
-    seoTitle: 'Credit Balance Review & Resolution | Medical Practices',
+    seoTitle: 'Credit Balance Resolution Services for Medical Practices',
     metaDescription:
       'Credit balance identification and resolution: root-cause research, refund workflows, and compliance-aware handling of patient and payer overpayments.',
-    h1: 'Credit Balance Review Services',
+    h1: 'Credit Balance Review and Resolution Services',
     summary:
       'Research and resolution of credit balances — misapplied payments, true overpayments, posting errors — handled with the compliance seriousness refunds deserve.',
     intro: [
@@ -159,6 +159,80 @@ export const servicesExtended: ServiceInput[] = [
     relatedServices: ['payment-posting', 'billing-audit', 'revenue-integrity-support'],
     relatedSolutions: ['inconsistent-payment-posting'],
     relatedGuides: ['payment-posting', 'coordination-of-benefits'],
+    extraSections: [
+      {
+        heading: 'The Medicare 60-Day Rule for Overpayments',
+        body: [
+          'A Medicare overpayment has to be reported and returned within 60 days of the date it is identified. A provider has identified an overpayment when it knowingly receives or retains one, and “knowingly” includes acting with deliberate ignorance or reckless disregard. A credit report nobody opens is therefore not a defense.',
+          'If a timely, good-faith investigation is under way to find related overpayments, the deadline can be suspended until the investigation ends or 180 days after the first overpayment was identified, whichever is earlier. The rule reaches back six years from the date the money was received.',
+        ],
+        link: {
+          before: 'For the causes behind most credits, read our article on',
+          text: 'how credit balances arise in medical billing',
+          href: '/blog/credit-balances-in-medical-billing/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'Who Gets the Money Back',
+        body: [
+          'Credit balance resolution comes down to one question per account: whose money is it? The answer decides the route, the paperwork and the urgency.',
+        ],
+        table: {
+          caption: 'Routes for resolving different kinds of credit balance',
+          head: [
+            'Credit belongs to',
+            'How it is confirmed',
+            'Route',
+          ],
+          rows: [
+            [
+              'Original Medicare',
+              'Remittance history shows a duplicate, a wrong primary payer or a corrected claim',
+              'Report and return through the Medicare contractor’s process, inside the 60-day rule',
+            ],
+            [
+              'Medicaid or a Medicare Advantage plan',
+              'Plan remittances and coordination of benefits',
+              'Follow that plan’s own refund instructions, with counsel’s advice on deadlines',
+            ],
+            [
+              'A commercial insurer',
+              'Contract terms and both remittances for the claim',
+              'Refund or agreed recoupment, posted to the original claim',
+            ],
+            [
+              'The patient',
+              'All insurance payments are final and no other balance is open',
+              'Refund to the patient under the practice’s written policy',
+            ],
+            [
+              'Nobody: it is a posting error',
+              'The payment or adjustment sits on the wrong line',
+              'Correct the posting and keep a note of what changed',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'What Has to Be on File for Each Credit',
+        body: [
+          'A refund that cannot be explained two years later is nearly as awkward as one that was never made. Keep the same short record for every credit, including the ones that turn out to be errors.',
+        ],
+        bullets: [
+          'The date the credit was found and the person who reviewed it.',
+          'The remittances that prove which payer or patient is owed.',
+          'The amount, the reason, and the approval from someone in the practice.',
+          'Proof of the refund, recoupment or correction, with its date.',
+        ],
+      },
+    ],
+    ruleSources: [
+      {
+        label: 'eCFR: 42 CFR 401.305, reporting and returning Medicare overpayments',
+        url: 'https://www.ecfr.gov/current/title-42/section-401.305',
+      },
+    ],
     faqs: [
       {
         question: 'Why are credit balances a compliance issue?',
@@ -169,6 +243,38 @@ export const servicesExtended: ServiceInput[] = [
         question: 'Are most credits real overpayments?',
         answer:
           'In our experience a large share are posting artifacts — payments applied to the wrong encounter, missed adjustments, duplicate postings — that correction resolves without any refund. The research step exists precisely to separate the two accurately.',
+      },
+      {
+        question: 'What is credit balance resolution?',
+        answer: 'It is the work of finding out why an account shows more paid than owed, then correcting it. Sometimes that means a refund to a payer or patient. Sometimes it means moving a payment that was posted to the wrong line. The account is resolved when the balance is right and the reason is documented.',
+      },
+      {
+        question: 'How far back does the Medicare overpayment rule go?',
+        answer: 'Six years from the date the overpayment was received. An overpayment identified within that period has to be reported and returned. That is why old credits should not be written off or hidden in an adjustment code without research.',
+      },
+      {
+        question: 'When does the 60-day clock start?',
+        answer: 'On the date the overpayment is identified, which under the current rule means the point at which the provider knowingly received or retained it. A timely, good-faith investigation into related overpayments can suspend the deadline for up to 180 days. Ask counsel how this applies to your facts.',
+      },
+      {
+        question: 'How is a Medicare overpayment reported?',
+        answer: 'Through a claims adjustment, credit balance, self-reported refund or other process set by the Medicare contractor. In Texas the Part A and Part B contractor is Novitas Solutions. Use its current instructions and forms rather than a general letter and a check.',
+      },
+      {
+        question: 'Who decides whether a refund is issued?',
+        answer: 'The practice does. We research each credit and prepare the refund package, and your approver signs off before any money moves. Keeping research and approval in different hands also protects you if a refund is ever questioned.',
+      },
+      {
+        question: 'Can a credit on one patient be used for another patient’s balance?',
+        answer: 'No. Money belonging to one patient or payer cannot be used to clear another person’s account. If the credit exists because a payment was posted to the wrong patient, the posting is corrected instead, and both accounts should show what happened.',
+      },
+      {
+        question: 'How often should credit balances be reviewed?',
+        answer: 'Monthly is a sensible routine for most practices, because new credits are easiest to trace while the remittance is recent. Sort the report by payer type and age, and work government credits first because of the 60-day rule.',
+      },
+      {
+        question: 'Do credit balances make accounts receivable look better than it is?',
+        answer: 'Yes. A total that nets credits against open balances understates what payers and patients still owe you. Ask for the receivables report with credits shown on their own line, so neither number hides the other.',
       },
     ],
   },

@@ -1051,6 +1051,90 @@ export const specialties2: SpecialtyInput[] = [
     relatedSpecialties: ['bariatric-surgery-billing', 'vascular-surgery-medical-billing', 'ambulatory-surgery-center-billing'],
     relatedLocations: ['dallas-medical-billing', 'houston-medical-billing', 'lubbock-medical-billing'],
     relatedGuides: ['denial-management', 'medical-necessity-denials', 'net-collection-rate'],
+    extraSections: [
+      {
+        heading: 'Global Period Modifiers in General Surgery Billing',
+        body: [
+          'Under Medicare, major procedures carry a 90-day global period and minor procedures carry 10 or 0 days. For a major procedure the full package runs 92 days: the day before surgery, the day of surgery and the 90 days after. Work inside that window is paid separately only when the right modifier and the note both explain why.',
+        ],
+        table: {
+          caption: 'Medicare global surgery modifiers and when each applies',
+          head: [
+            'Modifier',
+            'Use it for',
+            'Detail that matters',
+          ],
+          rows: [
+            [
+              '57',
+              'The visit where the decision for major surgery was made',
+              'Not for minor procedures with a 0- or 10-day period',
+            ],
+            [
+              '25',
+              'A significant, separately identifiable visit on the day of a procedure',
+              'The note has to support both the visit and the procedure',
+            ],
+            [
+              '24',
+              'An unrelated visit during the post-operative period',
+              'Send documentation showing the visit was unrelated',
+            ],
+            [
+              '58',
+              'A staged, planned or more extensive follow-up procedure',
+              'Starts a new post-operative period',
+            ],
+            [
+              '78',
+              'An unplanned return to the operating room for a related problem',
+              'Needs an operating or procedure room, not a treatment room',
+            ],
+            [
+              '79',
+              'An unrelated procedure during the post-operative period',
+              'Starts a new post-operative period',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'What Medicare Pays When Several Procedures Are Done',
+        body: [
+          'When procedures subject to the standard multiple surgery rule are performed in one session, Medicare pays 100% of the fee schedule amount for the highest valued procedure and 50% for the second through the fifth. Beyond five, claims go to manual review.',
+          'Other surgeons in the room are paid on a set share as well. Each co-surgeon is paid 62.5% of the global fee, and an assistant at surgery is paid 16% of the applicable surgical payment. Assistant claims are paid only for procedures where Medicare allows an assistant. Commercial contracts often use other percentages, so load each contract’s own rules.',
+        ],
+        link: {
+          before: 'A claim paid below the figure these rules produce is a candidate for a',
+          text: 'formal insurance claim appeal',
+          href: '/services/claims-appeals/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'From Operative Note to Paid Claim',
+        body: [
+          'General surgery billing and coding services should follow the same order on every case. Skipping a step tends to show up weeks later as a denial nobody can trace.',
+        ],
+        steps: [
+          'Confirm the authorization matches the procedure performed, not only the one planned.',
+          'Code from the signed operative note, including approach, findings and each separate procedure.',
+          'Check bundling edits and the assistant or co-surgeon status of every code.',
+          'Record the global period end date where schedulers and billers can both see it.',
+          'Compare the payment with the expected amount for the case before closing it.',
+        ],
+      },
+    ],
+    ruleSources: [
+      {
+        label: 'CMS MLN Booklet: Global Surgery (MLN907166)',
+        url: 'https://www.cms.gov/files/document/mln907166-global-surgery-booklet.pdf',
+      },
+      {
+        label: 'CMS: Medicare Claims Processing Manual, Chapter 12',
+        url: 'https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c12.pdf',
+      },
+    ],
     faqs: [
       {
         question: 'How do we know if our surgical claims are being underpaid?',
@@ -1061,6 +1145,38 @@ export const specialties2: SpecialtyInput[] = [
         question: 'Can we bill visits during a patient’s global period?',
         answer:
           'For unrelated problems, yes — with the appropriate modifier and documentation showing the visit addressed something outside the surgery’s recovery. Routine post-op care is included in the package. The failure modes are billing included care (denials, audit risk) and not billing unrelated care (lost revenue); a global calendar with encounter review handles both.',
+      },
+      {
+        question: 'How long is the global period for major surgery?',
+        answer: 'For Medicare, a major procedure has a 90-day post-operative period, and the whole package covers 92 days once the day before and the day of surgery are counted. Minor procedures have a 10-day or 0-day period. The fee schedule lists the indicator for each code.',
+      },
+      {
+        question: 'What is the difference between modifiers 58, 78 and 79?',
+        answer: 'Modifier 58 is for a staged, planned or more extensive procedure. Modifier 78 is for an unplanned return to the operating room for a related problem. Modifier 79 is for an unrelated procedure. Modifiers 58 and 79 start a new post-operative period.',
+      },
+      {
+        question: 'Can we bill the visit where surgery was decided?',
+        answer: 'For major surgery, yes. Medicare pays that visit separately when it is billed with modifier 57 and it is the visit where the first decision for surgery was made. For minor procedures the decision is part of the package unless a separately identifiable service supports modifier 25.',
+      },
+      {
+        question: 'How much does Medicare pay an assistant at surgery?',
+        answer: 'For a physician, 16% of the applicable surgical payment. The procedure must be one where Medicare allows an assistant, and the claim needs the correct modifier: 80, 81, 82, or AS for physician assistants, nurse practitioners and clinical nurse specialists.',
+      },
+      {
+        question: 'How are two surgeons paid for the same procedure?',
+        answer: 'When each surgeon performs a distinct part and both report modifier 62, Medicare pays each of them 62.5% of the global fee. If only one surgeon uses the modifier, the claims will not match. The two offices should agree on the codes before either one bills.',
+      },
+      {
+        question: 'Are complications after surgery billed separately?',
+        answer: 'Under Medicare, treating a complication without a return to the operating room is included in the global fee. If the patient goes back to the operating room, that procedure can be billed with modifier 78. Many commercial payers follow a similar approach, but contracts differ.',
+      },
+      {
+        question: 'Who bills when another physician handles recovery care?',
+        answer: 'When there is a documented transfer of care, the surgeon bills modifier 54 for the surgery and the other physician bills modifier 55 for post-operative management, using the same procedure code. Without an agreement on file, the surgeon’s claim is treated as covering the full package.',
+      },
+      {
+        question: 'What should we send for a general surgery billing review?',
+        answer: 'Start with a recent denial report, receivables aging by payer and a list of your most frequent procedures. Contracts or fee schedules for your largest payers make it possible to check payments against expected amounts. Remove patient identifiers until an agreement is signed.',
       },
     ],
   },

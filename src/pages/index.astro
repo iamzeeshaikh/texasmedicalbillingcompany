@@ -5,7 +5,7 @@ import FeatureImage from '../components/FeatureImage.astro';
 import { services, specialties, solutions, locations } from '../data';
 import { faqSchema } from '../lib/schema';
 import { galleryImages, imagesFor, imageFor } from '../lib/images';
-import { SITE, CTAS } from '../config/site';
+import { CTAS } from '../config/site';
 
 const featuredServices = services.filter((s) => s.featured).slice(0, 6);
 
@@ -55,6 +55,15 @@ const whyOutsource = [
   { title: 'You can finally see it', text: 'Consistent KPIs, honest commentary, and numbers you can verify in your own system.' },
 ];
 
+/** Checked against the linked official sources on 2026-12-30. */
+const filingDeadlines = [
+  { coverage: 'State-regulated commercial plans', deadline: '95th day after the date of service', source: 'Texas Insurance Code 1301.102 (TDI prompt pay FAQ)', url: 'https://www.tdi.texas.gov/hprovider/ppsb418faq.html' },
+  { coverage: 'Self-funded employer plans', deadline: 'Set by the network contract or plan document', source: 'TDI: fully insured and self-insured plans', url: 'https://www.tdi.texas.gov/tips/fully-insured-vs-self-insured.html' },
+  { coverage: 'Texas Medicaid', deadline: '95 days from the date of service', source: 'TMHP provider manual, claims filing', url: 'https://www.tmhp.com/sites/default/files/microsites/provider-manuals/tmppm/html/TMPPM/1_06_Claims_Filing/1_06_Claims_Filing.htm' },
+  { coverage: 'Original Medicare', deadline: '1 calendar year after the date of service', source: '42 CFR 424.44', url: 'https://www.ecfr.gov/current/title-42/section-424.44' },
+  { coverage: 'Texas workers’ compensation', deadline: '95 days from the date of service', source: 'TDI Division of Workers’ Compensation', url: 'https://www.tdi.texas.gov/wc/hcprovider/billing.html' },
+];
+
 const homeFaqs = [
   {
     question: 'Do we have to change our practice management software?',
@@ -81,12 +90,32 @@ const homeFaqs = [
     answer:
       'Our contracts define an orderly exit: notice period, transition support, and your data remaining yours. We would rather earn renewals through reporting you can verify than through exit barriers.',
   },
+  {
+    question: 'What does a Texas medical billing company do?',
+    answer: 'It prepares and sends insurance claims for a practice, posts the payments, works denials, follows up on unpaid claims and handles patient statements. Many also offer credentialing, eligibility checks and coding support. The practice keeps ownership of its data and its payer contracts.',
+  },
+  {
+    question: 'Does a billing company have to be in our city?',
+    answer: 'No. Claims, remittances and payer portals are all electronic, so the work can be done securely from anywhere. We serve practices across Texas remotely and do not claim local offices. What matters is knowledge of Texas payers and access you can audit.',
+  },
+  {
+    question: 'Which practices do you work with?',
+    answer: 'Independent physicians, group practices, clinics and facilities across Texas. Specialty matters more than size, because authorization, coding and denial patterns differ by specialty. The specialties section lists the fields we support.',
+  },
+  {
+    question: 'Can you take over old unpaid claims as well?',
+    answer: 'Yes. Aged receivables are usually scoped as their own project, separate from current claims, so neither slows the other down. The first step is sorting balances by payer and filing or appeal deadline to see which ones can still be collected.',
+  },
+  {
+    question: 'What do you need for a free billing assessment?',
+    answer: 'Standard reports from your practice management system, such as receivables aging, denials and payments by payer, plus a short description of your workflow. Please do not send patient names or records through the website form.',
+  },
 ];
 ---
 
 <BaseLayout
-  title="Medical Billing Services for Texas Practices | Texas Medical Billing Company"
-  description={SITE.description}
+  title="Texas Medical Billing Company | Medical Billing Services"
+  description="Texas medical billing company for physicians and clinics: claims, denials, AR follow-up and credentialing, handled inside your own practice software."
   canonicalPath="/"
   schema={[faqSchema(homeFaqs)]}
 >
@@ -95,10 +124,10 @@ const homeFaqs = [
     <div class="container-site grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14">
       <div class="max-w-3xl">
         <p class="eyebrow mb-4">Medical Billing · Revenue Cycle Management · Texas</p>
-        <h1 class="h1">Medical Billing Services for Texas Healthcare Practices</h1>
+        <h1 class="h1">Texas Medical Billing Company for Physicians and Clinics</h1>
         <p class="lead mt-6">
-          Texas Medical Billing Company helps physicians and healthcare organizations manage claims,
-          denials, accounts receivable, credentialing, and other revenue cycle workflows — inside
+          We provide medical billing services in Texas for physicians and healthcare organizations: claims,
+          denials, accounts receivable, credentialing, and other revenue cycle work — inside
           your existing systems, with reporting you can verify.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -367,6 +396,41 @@ const homeFaqs = [
     </div>
   </section>
 
+  <!-- Texas filing deadlines -->
+  <section class="section">
+    <div class="container-site prose-site">
+      <p class="eyebrow">Texas rules</p>
+      <h2 class="h2 mt-2">Claim Filing Deadlines a Texas Practice Works With</h2>
+      <p class="max-w-3xl">
+        One waiting room can hold patients under five sets of rules. Filing late usually means the
+        money is gone, so a medical billing company in Texas has to track each deadline separately.
+      </p>
+      <div class="overflow-x-auto [contain:inline-size]" tabindex="0" role="region" aria-label="Claim filing deadlines by payer type in Texas">
+        <table class="min-w-[560px]">
+          <thead>
+            <tr><th scope="col">Coverage</th><th scope="col">Standard filing deadline</th><th scope="col">Official source</th></tr>
+          </thead>
+          <tbody>
+            {
+              filingDeadlines.map((row) => (
+                <tr>
+                  <td>{row.coverage}</td>
+                  <td>{row.deadline}</td>
+                  <td><a href={row.url} target="_blank" rel="noopener">{row.source}</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="max-w-3xl">
+        Exceptions exist for some of these, including retroactive eligibility and claims sent to the
+        wrong payer first. Our guide to <a href="/guides/timely-filing-denials/">preventing timely
+        filing denials</a> explains how to prove a claim was sent on time.
+      </p>
+    </div>
+  </section>
+
   <!-- Security & workflow -->
   <section class="section">
     <div class="container-site grid items-start gap-10 lg:grid-cols-2">
@@ -412,7 +476,7 @@ const homeFaqs = [
       <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           [
-            { title: 'Knowledge Center', href: '/guides/', text: '27 guides to billing metrics, processes, and forms.' },
+            { title: 'Knowledge Center', href: '/guides/', text: '28 guides to billing metrics, processes, and forms.' },
             { title: 'Cost Resources', href: '/cost/', text: 'How billing services are actually priced.' },
             { title: 'Comparisons', href: '/compare/', text: 'Honest decision guides for billing choices.' },
             { title: 'Blog & Insights', href: '/blog/', text: 'Practical writing on Texas practice revenue.' },

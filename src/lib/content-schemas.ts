@@ -24,6 +24,32 @@ export const stepSchema = z.object({
   description: z.string().min(30),
 });
 
+/** Optional page-specific section (see components/ExtraSections.astro). */
+export const extraSectionSchema = z.object({
+  heading: z.string().min(3),
+  body: z.array(z.string().min(40)).min(1),
+  table: z
+    .object({
+      caption: z.string().min(10),
+      head: z.array(z.string()).min(2),
+      rows: z.array(z.array(z.string()).min(2)).min(2),
+    })
+    .optional(),
+  steps: z.array(z.string().min(15)).optional(),
+  bullets: z.array(z.string().min(15)).optional(),
+  /** At most one internal link per section. */
+  link: z
+    .object({
+      before: z.string(),
+      text: z.string().min(10),
+      href: z.string().regex(/^\/.*\/$/, 'Root-relative with a trailing slash'),
+      after: z.string(),
+    })
+    .optional(),
+});
+
+export const sourceLinkSchema = z.object({ label: z.string().min(5), url: z.string().url() });
+
 /** Fields every routable data entry must provide. */
 export const baseEntrySchema = z.object({
   slug: z
@@ -37,6 +63,8 @@ export const baseEntrySchema = z.object({
   /** Intro paragraphs rendered under the H1. */
   intro: z.array(z.string().min(80)).min(1),
   faqs: z.array(faqSchema).min(2),
+  extraSections: z.array(extraSectionSchema).optional(),
+  ruleSources: z.array(sourceLinkSchema).optional(),
   indexable: z.boolean().default(true),
   featured: z.boolean().default(false),
   /** Marks entries whose claims need owner/compliance sign-off pre-launch. */
@@ -156,6 +184,8 @@ export const comboSchema = z.object({
 
 export type Faq = z.infer<typeof faqSchema>;
 export type ContentSection = z.infer<typeof sectionSchema>;
+export type ExtraSection = z.infer<typeof extraSectionSchema>;
+export type SourceLink = z.infer<typeof sourceLinkSchema>;
 export type Step = z.infer<typeof stepSchema>;
 export type ServiceEntry = z.infer<typeof serviceSchema>;
 export type SpecialtyEntry = z.infer<typeof specialtySchema>;

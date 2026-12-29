@@ -184,6 +184,80 @@ export const locationsDfw: LocationInput[] = [
     surroundingAreas: ['Frisco', 'Allen', 'Richardson', 'Murphy', 'The Colony', 'Carrollton'],
     relatedSpecialties: ['internal-medicine-medical-billing', 'dermatology-medical-billing', 'mental-health-billing', 'endocrinology-medical-billing'],
     nearbyLocations: ['frisco-medical-billing', 'allen-medical-billing', 'richardson-medical-billing', 'mckinney-medical-billing'],
+    extraSections: [
+      {
+        heading: 'Fully Insured or Self-Funded: Why It Matters in Plano',
+        body: [
+          'Two Plano patients can show cards from the same insurer and fall under different rules. In a fully insured plan the insurer carries the risk and Texas regulates it. In a self-funded plan the employer pays the claims and the insurer only administers them. Large employers often choose the second kind.',
+          'The card is the first clue. Texas-regulated plans must show “TDI” or “DOI” on the front. If neither appears, ask the plan who funds it before relying on a state deadline.',
+        ],
+        table: {
+          caption: 'How Texas prompt pay rules apply to fully insured and self-funded plans',
+          head: [
+            'Question',
+            'Fully insured, Texas-regulated',
+            'Self-funded employer plan',
+          ],
+          rows: [
+            [
+              'Which rules govern payment timing?',
+              'Texas prompt pay law for in-network claims',
+              'Generally the network contract and federal law, not Texas prompt pay',
+            ],
+            [
+              'When must the claim be filed?',
+              'By the 95th day after the service, unless an extension applies',
+              'The deadline in the contract or plan document',
+            ],
+            [
+              'When must a clean claim be decided?',
+              '30 days if electronic, 45 days if not',
+              'As the contract states',
+            ],
+            [
+              'Where does a payment complaint go?',
+              'Texas Department of Insurance',
+              'The plan’s own appeal process, then the U.S. Department of Labor',
+            ],
+          ],
+        },
+        link: {
+          before: 'Late payment has other causes too, which we cover under',
+          text: 'fixing slow insurance payments',
+          href: '/solutions/slow-insurance-payments/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'Medical Practice Billing for Plano, The Colony and Nearby Towns',
+        body: [
+          'A practice may start with one office in Plano and add a second in The Colony, Frisco, Allen, Richardson or Carrollton. For billing, each address has to be right with each payer. A claim sent with a location the plan has not loaded can deny or pay at the wrong rate even when the physician is in network.',
+          'Before a second office opens, work through this list.',
+        ],
+        steps: [
+          'Ask each payer to add the new address, and keep the written confirmation with its effective date.',
+          'Check that the group and individual provider numbers on file match the claim exactly.',
+          'Set up the location in the practice management system before the first appointment is booked.',
+          'Send a small first batch of claims and read the acknowledgment reports before sending the rest.',
+        ],
+        link: {
+          before: 'The payer side of that work is described in our',
+          text: 'provider credentialing and enrollment service',
+          href: '/services/credentialing/',
+          after: '.',
+        },
+      },
+    ],
+    ruleSources: [
+      {
+        label: 'Texas Department of Insurance: Prompt pay FAQ (Insurance Code 1301.102 and 1301.103)',
+        url: 'https://www.tdi.texas.gov/hprovider/ppsb418faq.html',
+      },
+      {
+        label: 'Texas Department of Insurance: Fully insured and self-insured health plans',
+        url: 'https://www.tdi.texas.gov/tips/fully-insured-vs-self-insured.html',
+      },
+    ],
     faqs: [
       {
         question: 'Our patients challenge statements constantly — how do you reduce that?',
@@ -194,6 +268,38 @@ export const locationsDfw: LocationInput[] = [
         question: 'January wrecks our collections every year — is that fixable?',
         answer:
           'Largely. The January effect — deductibles resetting across corporate plans — is predictable, so the response can be too: benefits re-verification across the active panel, updated cost estimates communicated before visits, and front-desk collection scripts for the deductible season. Practices that prepare for January collect through it.',
+      },
+      {
+        question: 'Do you have an office in Plano?',
+        answer: 'No. We serve Plano practices through secure remote workflows and say so plainly. Billing work happens inside your practice management system under logins you control, and meetings are held by phone or video.',
+      },
+      {
+        question: 'Do you support practices in The Colony, Frisco and Allen?',
+        answer: 'Yes, along with Richardson, Murphy, Carrollton and the rest of the Plano area. The service is the same because the work is remote. What changes from office to office is payer enrollment, since each address has to be on file with each plan.',
+      },
+      {
+        question: 'How do I tell whether a patient’s plan is self-funded?',
+        answer: 'Look at the front of the card for “TDI” or “DOI”, which Texas-regulated plans must show. If neither appears, call the plan and ask whether it is fully insured or self-funded. Record the answer in the patient’s insurance notes so nobody has to ask again.',
+      },
+      {
+        question: 'How fast must a Texas insurer pay a clean claim?',
+        answer: 'For in-network claims on plans regulated by the state, the insurer has 30 days after receiving a clean electronic claim, or 45 days for a claim in another format, to decide it. These deadlines generally do not apply to self-funded employer plans, Medicare or Medicaid.',
+      },
+      {
+        question: 'What is the filing deadline for commercial claims in Texas?',
+        answer: 'For Texas-regulated plans the law sets the 95th day after the date of service, with limited extensions. Missing it forfeits payment. Self-funded plans use the deadline in the contract or plan document, so keep a list of deadlines by payer.',
+      },
+      {
+        question: 'Can you bill for a behavioral health practice in Plano?',
+        answer: 'Yes. Therapy and psychiatry claims have their own checks, such as session length, authorization and which clinician types a plan will enroll. Tell us your mix of clinicians and payers in the assessment so the scope covers them.',
+      },
+      {
+        question: 'What does medical practice billing include?',
+        answer: 'Usually charge entry, claim submission, payment posting, denial work, follow-up on unpaid claims and patient statements. Credentialing, coding review and prior authorization may be separate. Ask for the list in writing, because two quotes with the same name can cover different work.',
+      },
+      {
+        question: 'How do we start if our records are messy?',
+        answer: 'Begin with standard reports from your system: receivables aging, denials and payments by payer. They show the size of the problem without a cleanup first. Old balances can then be handled as their own project while current claims move to a clean process.',
       },
     ],
   },

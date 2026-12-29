@@ -4,6 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import FaqSection from '../../../components/FaqSection.astro';
 import CtaSection from '../../../components/CtaSection.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
+import ExtraSections from '../../../components/ExtraSections.astro';
 import FeatureImage from '../../../components/FeatureImage.astro';
 import { specialties, services, locations } from '../../../data';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../../lib/schema';
@@ -120,6 +121,8 @@ const schema = [
         <ul>
           {specialty.payerChallenges.map((item) => <li>{item}</li>)}
         </ul>
+
+        <ExtraSections sections={specialty.extraSections} sources={specialty.ruleSources} />
       </div>
 
       <aside class="space-y-6">

@@ -199,16 +199,9 @@ const {
         });
       if (!valid) return;
 
-      // Honeypot: silently drop bot submissions
-      const honeypot = form.querySelector<HTMLInputElement>('input[name="company_website"]');
-      if (honeypot?.value) {
-        success?.classList.remove('hidden');
-        form.reset();
-        return;
-      }
-
+      // The honeypot value is sent along: browser autofill can fill it for a
+      // real visitor, so the server labels the email instead of dropping it.
       const data = Object.fromEntries(new FormData(form).entries());
-      delete (data as Record<string, unknown>).company_website;
 
       try {
         const res = await fetch(ENDPOINT, {

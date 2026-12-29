@@ -1,0 +1,62 @@
+---
+/**
+ * Optional page-specific sections for data-driven pages (services,
+ * specialties, locations). Renders inside a .prose-site column. Each section
+ * takes paragraphs, an optional table, numbered steps or bullets, and at most
+ * ONE internal link (site linking rule: one link per heading section).
+ * Regulatory facts belong here only with an entry in `sources`.
+ */
+import type { ExtraSection, SourceLink } from '../lib/content-schemas';
+
+interface Props {
+  sections?: ExtraSection[];
+  sources?: SourceLink[];
+}
+const { sections = [], sources = [] } = Astro.props;
+---
+
+{
+  sections.map((section) => (
+    <>
+      <h2>{section.heading}</h2>
+      {section.body.map((para) => <p>{para}</p>)}
+      {section.table && (
+        <div class="overflow-x-auto [contain:inline-size]" tabindex="0" role="region" aria-label={section.table.caption}>
+          <table class="min-w-[560px]">
+            <caption class="sr-only">{section.table.caption}</caption>
+            <thead>
+              <tr>{section.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row) => (
+                <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {section.steps && <ol>{section.steps.map((step) => <li>{step}</li>)}</ol>}
+      {section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
+      {section.link && (
+        <p>
+          {section.link.before} <a href={section.link.href}>{section.link.text}</a>{section.link.after}
+        </p>
+      )}
+    </>
+  ))
+}
+
+{
+  sources.length > 0 && (
+    <div class="callout">
+      <p class="mt-0 text-sm font-semibold text-navy-900">Official sources for the rules on this page</p>
+      <ul class="text-sm">
+        {sources.map((source) => (
+          <li>
+            <a href={source.url} target="_blank" rel="noopener">{source.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

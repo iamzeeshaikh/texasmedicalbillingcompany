@@ -14,7 +14,10 @@ import { ANALYTICS } from '../config/site';
       <script async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`}></script>
       <script is:inline define:vars={{ ga4Id: ANALYTICS.ga4Id }}>
         window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
+        // Astro wraps define:vars scripts in a function, so a plain declaration
+        // stays private and every event sender (window.gtag) silently no-ops.
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        const gtag = window.gtag;
         gtag('js', new Date());
         gtag('config', ga4Id, { anonymize_ip: true });
       </script>

@@ -14,7 +14,7 @@ export const specialties1: SpecialtyInput[] = [
     slug: 'cardiology-medical-billing',
     title: 'Cardiology',
     specialtyName: 'Cardiology',
-    seoTitle: 'Cardiology Medical Billing Services in Texas',
+    seoTitle: 'Cardiology Billing Services in Texas for Heart Practices',
     metaDescription:
       'Cardiology billing support: diagnostics, interventional procedures, device checks, and global-period rules handled by a team that knows cardiology denials.',
     h1: 'Cardiology Medical Billing Services',
@@ -67,6 +67,104 @@ export const specialties1: SpecialtyInput[] = [
     relatedSpecialties: ['vascular-surgery-medical-billing', 'internal-medicine-medical-billing', 'pulmonology-medical-billing'],
     relatedLocations: ['houston-medical-billing', 'dallas-medical-billing', 'san-antonio-medical-billing'],
     relatedGuides: ['prior-authorization', 'medical-necessity-denials', 'denial-management'],
+    extraSections: [
+      {
+        heading: 'Checks to Make Before a Cardiology Claim Goes Out',
+        body: [
+          'Most cardiovascular billing problems are cheaper to prevent than to appeal. The table lists the Medicare rules that decide payment on common cardiology services, and what the record or claim has to show. Commercial plans set their own versions, so treat Medicare as the starting point rather than the answer for every payer.',
+        ],
+        table: {
+          caption: 'Medicare rules to check on common cardiology services',
+          head: [
+            'Service',
+            'What to confirm',
+            'What Medicare says',
+          ],
+          rows: [
+            [
+              'Echo, stress tests and other diagnostics',
+              'Who owns the equipment, who interprets, and the supervision level the test needs',
+              'Diagnostic tests must be ordered by the treating physician and performed under general, direct or personal supervision, depending on the test',
+            ],
+            [
+              'Several cardiovascular tests on one day',
+              'Expected payment for each line, not only the first',
+              'The technical component of each additional test subject to the reduction is paid at 25% less',
+            ],
+            [
+              'Cardiac rehabilitation',
+              'Qualifying diagnosis and a running session count',
+              'Up to 36 sessions over up to 36 weeks, at most two one-hour sessions a day; 36 more only if the Medicare contractor approves',
+            ],
+            [
+              'Return to the cath lab after a procedure',
+              'Whether the original procedure is still in its global period',
+              'A cardiac catheterization suite counts as an operating room, so a related return can be billed with modifier 78',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Professional, Technical and Global Billing',
+        body: [
+          'A diagnostic test has two parts: performing it and interpreting it. A practice that owns the equipment and reads the study normally bills the service globally. A cardiologist who only reads a study performed at a hospital bills the professional component with modifier 26, and the hospital bills for its own side.',
+          'Trouble starts when a group does both. The same physician may read studies in the office on Monday and at two hospitals on Tuesday, and one default setting in the billing software cannot be right for all three. Place of service and component have to be decided per study.',
+        ],
+        link: {
+          before: 'When posted payments look low, compare the component billed with the component paid. That is one of the first checks in our',
+          text: 'insurance underpayment identification work',
+          href: '/services/underpayment-identification/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'Cardiology Billing Services Across Texas Cities',
+        body: [
+          'Our cardiology billing service is open to practices in Houston, Dallas, Fort Worth, San Antonio, Austin, Corpus Christi and smaller Texas markets, through secure remote workflows. We do not run local offices in those cities. The work happens inside your own practice management system.',
+          'Original Medicare claims are handled by the same contractor statewide, Novitas Solutions, so a coverage question gets the same answer in El Paso as in Houston. Commercial and Medicare Advantage rules are where cities differ, because the plan mix differs.',
+        ],
+        link: {
+          before: 'For one market in detail, see our page on',
+          text: 'cardiology medical billing in Dallas',
+          href: '/specialties/cardiology-medical-billing/dallas/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'What to Bring to a Cardiology Billing Review',
+        body: [
+          'Reports your system already produces are enough to see where a cardiology practice loses money. Leave patient identifiers out of anything you send before an agreement is signed.',
+        ],
+        steps: [
+          'Denials from the last six months, grouped by reason and by procedure family: E/M, diagnostics, interventional, devices.',
+          'Accounts receivable aging by payer, with Medicare Advantage plans listed separately.',
+          'A list of every site where your physicians perform or read studies, and who owns the equipment at each.',
+          'Your authorization log for imaging, including tests performed without an approval on file.',
+        ],
+      },
+    ],
+    ruleSources: [
+      {
+        label: 'eCFR: 42 CFR 410.32, diagnostic test orders and supervision levels',
+        url: 'https://www.ecfr.gov/current/title-42/section-410.32',
+      },
+      {
+        label: 'eCFR: 42 CFR 410.49, cardiac rehabilitation coverage and session limits',
+        url: 'https://www.ecfr.gov/current/title-42/section-410.49',
+      },
+      {
+        label: 'CMS: Reduction of technical component, diagnostic cardiovascular services',
+        url: 'https://www.cms.gov/research-statistics-data-and-systems/monitoring-programs/medicare-ffs-compliance-programs/recovery/1055468429/0182-reduction-technical-component-diagnostic-cardiovascular-services',
+      },
+      {
+        label: 'CMS MLN Booklet: Global Surgery (MLN907166)',
+        url: 'https://www.cms.gov/files/document/mln907166-global-surgery-booklet.pdf',
+      },
+      {
+        label: 'CMS: Medicare Administrative Contractor for Jurisdiction H, which includes Texas',
+        url: 'https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-new',
+      },
+    ],
     faqs: [
       {
         question: 'Why do cardiology imaging claims get denied so often?',
@@ -82,6 +180,34 @@ export const specialties1: SpecialtyInput[] = [
         question: 'Do you work cardiology device-clinic billing?',
         answer:
           'Yes — device interrogations and remote monitoring have frequency limits and date-window rules that need tracking per device and payer. We maintain those schedules so routine checks stop generating routine denials.',
+      },
+      {
+        question: 'Is cardiovascular billing different from cardiology billing?',
+        answer: 'In practice the terms are used for the same work. Some groups say cardiovascular billing when vascular studies, vein treatment or cardiothoracic surgery sit alongside general cardiology. The label matters less than the service list, so ask any billing company which of your procedures it has workflows for.',
+      },
+      {
+        question: 'How many cardiac rehabilitation sessions does Medicare cover?',
+        answer: 'Up to 36 sessions over up to 36 weeks, with no more than two one-hour sessions a day. A further 36 sessions are possible if the Medicare Administrative Contractor approves them. Intensive cardiac rehabilitation has separate limits. A session count per patient is the simplest safeguard.',
+      },
+      {
+        question: 'Why was the second echo or vascular study on the same day paid less?',
+        answer: 'Medicare reduces the technical component by 25% on additional diagnostic cardiovascular tests that carry the multiple procedure indicator when they are furnished to the same patient on the same day. The highest-paid test is paid in full. Check the remittance before treating it as an underpayment.',
+      },
+      {
+        question: 'When should modifier 26 be used on a cardiology test?',
+        answer: 'When the physician supplies only the interpretation, for example reading a study performed on hospital equipment. If the practice owns the equipment and also reads the study, the service is normally billed globally without a component modifier. The place of service has to agree with the choice.',
+      },
+      {
+        question: 'What supervision does Medicare require for diagnostic heart tests?',
+        answer: 'It depends on the test. General supervision means the test is under the physician’s overall direction. Direct supervision means the physician is immediately available during the test, and personal supervision means the physician is in the room. The Medicare fee schedule database lists the level for each code.',
+      },
+      {
+        question: 'Which Medicare contractor processes cardiology claims in Texas?',
+        answer: 'Novitas Solutions is the Part A and Part B contractor for Jurisdiction H, which includes Texas. Its local coverage determinations are the ones to check for cardiology tests billed to Original Medicare. Medicare Advantage plans process their own claims and run their own authorization programs.',
+      },
+      {
+        question: 'Can a small cardiology group outsource only part of its billing?',
+        answer: 'Yes. Some groups keep charge entry in-house and send out denials or old accounts receivable. The point to settle first is ownership: every claim status needs one named party responsible for it, or work falls between the two teams.',
       },
     ],
   },
@@ -345,6 +471,90 @@ export const specialties1: SpecialtyInput[] = [
     relatedSpecialties: ['family-medicine-medical-billing', 'cardiology-medical-billing', 'endocrinology-medical-billing'],
     relatedLocations: ['houston-medical-billing', 'dallas-medical-billing', 'plano-medical-billing'],
     relatedGuides: ['denial-rate', 'insurance-eligibility-verification', 'net-collection-rate'],
+    extraSections: [
+      {
+        heading: 'Medicare Programs Internists Bill, and What Each One Needs',
+        body: [
+          'Internal medicine billing services earn their fee on the services around the office visit. Each program below has a rule that is easy to miss at the front desk and expensive to find out about later.',
+        ],
+        table: {
+          caption: 'Requirements for Medicare programs common in internal medicine',
+          head: [
+            'Program',
+            'What has to be true',
+            'Where claims usually go wrong',
+          ],
+          rows: [
+            [
+              'Welcome to Medicare exam (IPPE)',
+              'Furnished within the first 12 months of Part B coverage',
+              'Scheduled after the 12-month window has closed',
+            ],
+            [
+              'Annual wellness visit',
+              'Covered once every 12 months',
+              'Another practice already billed one, or the patient expected a full physical',
+            ],
+            [
+              'Chronic care management',
+              'Two or more chronic conditions expected to last at least 12 months, patient consent, and time counted per calendar month',
+              'Consent or minutes not recorded in the chart',
+            ],
+            [
+              'Transitional care management',
+              'Contact with the patient or caregiver within two business days of discharge; one practitioner reports it for the 30-day period',
+              'The discharge notice arrives too late, or two practices both bill',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Annual Wellness Visit or Physical Exam',
+        body: [
+          'Medicare covers the annual wellness visit and pays it in full when the provider accepts assignment. It does not cover a routine physical exam, and the patient pays all of that cost. Patients use the two names as if they were one service.',
+          'The booking script is the fix. If staff ask what the patient expects when the appointment is made, the visit gets the right name, the right documentation and no surprise bill afterwards.',
+        ],
+        link: {
+          before: 'Coverage dates should be checked at the same time, as part of',
+          text: 'insurance eligibility verification before the visit',
+          href: '/services/insurance-eligibility-verification/',
+          after: '.',
+        },
+      },
+      {
+        heading: 'What an Internal Medicine Billing Company Should Show You Each Month',
+        body: [
+          'Total collections hide most problems in an internist’s panel. Ask for a report that separates the parts, whoever does your billing.',
+        ],
+        bullets: [
+          'Visit levels by provider, compared month by month, so a sudden shift is explained before a payer asks about it.',
+          'Denials for each Medicare Advantage plan, listed by plan rather than under one Medicare heading.',
+          'Care-management patients enrolled, patients billed, and the reason for every month not billed.',
+          'Wellness visits denied for frequency, with the date of the earlier visit where the payer supplies it.',
+          'Balances over 90 days by payer, with the last action taken on each account.',
+        ],
+        link: {
+          before: 'For how the percentage-based and flat-fee models compare, read about',
+          text: 'medical billing pricing models',
+          href: '/cost/medical-billing-pricing-models/',
+          after: '.',
+        },
+      },
+    ],
+    ruleSources: [
+      {
+        label: 'CMS: Medicare wellness visits, IPPE, AWV and routine physical exams',
+        url: 'https://www.cms.gov/medicare/coverage/preventive-services/medicare-wellness-visits',
+      },
+      {
+        label: 'CMS MLN Booklet: Chronic Care Management Services (MLN909188)',
+        url: 'https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/mln-publications-items/icn909188',
+      },
+      {
+        label: 'CMS: Transitional Care Management Services',
+        url: 'https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/care-management/transitional-care-management-services',
+      },
+    ],
     faqs: [
       {
         question: 'Medicare Advantage plans keep downcoding our visits — what can we do?',
@@ -355,6 +565,38 @@ export const specialties1: SpecialtyInput[] = [
         question: 'Can we bill chronic care management and remote monitoring together?',
         answer:
           'Sometimes — the programs have specific overlap rules about which can be billed concurrently for the same patient and month, and time counted once cannot count twice. We run those checks monthly per patient before claims go out, because overlap denials often arrive as post-payment takebacks.',
+      },
+      {
+        question: 'How often will Medicare pay for an annual wellness visit?',
+        answer: 'Once every 12 months. A patient in the first 12 months of Part B is eligible for the initial preventive physical exam instead. Because another practice may have billed the last visit, check eligibility before the appointment rather than relying on your own schedule.',
+      },
+      {
+        question: 'Does Medicare cover a routine physical exam?',
+        answer: 'No. CMS lists the routine physical as not covered, with the patient paying the full cost. The annual wellness visit is a different service: it creates or updates a prevention plan and includes a health risk assessment. Staff should explain the difference when booking.',
+      },
+      {
+        question: 'Who qualifies for chronic care management?',
+        answer: 'A Medicare patient with two or more chronic conditions expected to last at least 12 months, or until death, that carry a significant risk of death, decompensation or functional decline. The practice needs the patient’s written or verbal consent before billing, and the consent belongs in the chart.',
+      },
+      {
+        question: 'What starts the clock on transitional care management?',
+        answer: 'Discharge. The practice has to reach the patient or caregiver within two business days, and the 30-day service period begins on the discharge date. Only one physician or practitioner may report the service, so hospital discharge notices need to reach the practice quickly.',
+      },
+      {
+        question: 'What does internal medicine billing cost?',
+        answer: 'Most billing companies charge a percentage of collections, and some offer a flat monthly fee. The rate depends on claim volume, payer mix, the state of existing receivables and how many services are included. Compare quotes on scope first, because a low rate can leave out denial work or patient statements.',
+      },
+      {
+        question: 'Do internists and family physicians need different billing?',
+        answer: 'The basics are shared. Internal medicine usually has more Medicare patients, more chronic conditions per visit and more care-management billing, while family medicine adds pediatrics, vaccines and Medicaid. A billing team should adjust its checks to the panel instead of the specialty name alone.',
+      },
+      {
+        question: 'Can we keep our current EHR if we outsource billing?',
+        answer: 'In most cases, yes. We work inside client-authorized systems where the platform’s access rules allow it, using named logins. Ask your software vendor whether outside billing users need a separate license before you set a start date.',
+      },
+      {
+        question: 'What should we fix first in an internal medicine practice?',
+        answer: 'Start with eligibility and denials. Pull the last 90 days of denials and count how many come from coverage that had changed or ended before the visit. If that share is large, a check before every appointment will help more than any amount of appeal work.',
       },
     ],
   },

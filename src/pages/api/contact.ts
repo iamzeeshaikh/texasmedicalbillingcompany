@@ -71,11 +71,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       return json({ error: 'Invalid request body.' }, 400);
     }
 
-    // Honeypot — the client drops these too, but a bot posting directly to the
-    // API never runs that code. Answer 200 so it looks like a success.
-    if (typeof data.company_website === 'string' && data.company_website.trim()) {
-      return json({ ok: true }, 200);
-    }
+    // Honeypot. Browser autofill can fill this field for a real visitor, so a
+    // hit is labelled in the subject and body and still delivered, never dropped.
+    const possibleSpam =
+      typeof data.company_website === 'string' && data.company_website.trim() !== '';
     delete data.company_website;
 
     const entries = Object.entries(data).slice(0, MAX_FIELDS);
@@ -132,7 +131,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       )
       .join('');
 
-    const text = Object.entries(fields)
+    const spamNote = possibleSpam ? 'Spam check: hidden field was filled in' : '';
+
+    const text = (spamNote ? `${spamNote}\n\n` : '') + Object.entries(fields)
       .map(([k, v]) => `${label(k)}: ${v}`)
       .join('\n');
 
@@ -145,9 +146,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       from: `"${fromName}" <${fromEmail}>`,
       to: SMTP_TO,
       replyTo: fields.name ? `"${fields.name}" <${fields.email}>` : fields.email,
-      subject: `${formName} — ${fields.name}`,
+      subject: `${possibleSpam ? '[Possible spam] ' : ''}${formName} — ${fields.name}`,
       text,
       html:
+        (spamNote ? `<p>${spamNote}</p>` : '') +
         `<h2 style="font:600 16px system-ui,sans-serif">${esc(formName)}</h2>` +
         `<table style="font:14px system-ui,sans-serif;border-collapse:collapse">${rows}</table>`,
     });
